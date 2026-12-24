@@ -1,0 +1,183 @@
+#include <dt-bindings/zmk/matrix_transform.h>
+#include <dt-bindings/gpio/gpio.h>
+#include <physical_layouts.dtsi>
+
+/ {
+    chosen {
+        zmk,physical-layout = &layout_finder_physical_layout;
+    };
+
+    // SuperMini nRF52840 (U2), KiCad strada62 schematic.
+    // Both halves use the same local matrix: ROW0-4 and COL0-6.
+    // Diode cathodes toward rows: COL2ROW.
+    layout_finder_kscan: layout_finder_kscan {
+        compatible = "zmk,kscan-gpio-matrix";
+        diode-direction = "col2row";
+        wakeup-source;
+        row-gpios = <&gpio0 2 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>,
+                    <&gpio1 15 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>,
+                    <&gpio1 13 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>,
+                    <&gpio1 11 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>,
+                    <&gpio0 10 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>;
+        col-gpios = <&gpio0 17 GPIO_ACTIVE_HIGH>,
+                    <&gpio0 20 GPIO_ACTIVE_HIGH>,
+                    <&gpio0 22 GPIO_ACTIVE_HIGH>,
+                    <&gpio0 24 GPIO_ACTIVE_HIGH>,
+                    <&gpio1 0 GPIO_ACTIVE_HIGH>,
+                    <&gpio0 11 GPIO_ACTIVE_HIGH>,
+                    <&gpio1 4 GPIO_ACTIVE_HIGH>;
+    };
+
+    layout_finder_transform: layout_finder_transform {
+        compatible = "zmk,matrix-transform";
+        rows = <10>;
+        columns = <7>;
+        map = <
+            RC(0, 1) /* L000 */
+            RC(0, 2) /* L001 */
+            RC(0, 3) /* L002 */
+            RC(0, 4) /* L003 */
+            RC(0, 5) /* L004 */
+            RC(0, 6) /* L005 */
+            RC(0, 0) /* L006 */
+            RC(2, 0) /* L100 */
+            RC(1, 1) /* L101 */
+            RC(2, 1) /* L102 */
+            RC(1, 2) /* L103 */
+            RC(2, 2) /* L104 */
+            RC(1, 3) /* L105 */
+            RC(2, 3) /* L106 */
+            RC(1, 4) /* L107 */
+            RC(2, 4) /* L108 */
+            RC(1, 5) /* L109 */
+            RC(2, 5) /* L110 */
+            RC(1, 6) /* L111 */
+            RC(2, 6) /* L112 */
+            RC(1, 0) /* L113 */
+            RC(3, 0) /* L200 */
+            RC(3, 1) /* L201 */
+            RC(3, 2) /* L202 */
+            RC(3, 3) /* L203 */
+            RC(3, 4) /* L204 */
+            RC(3, 5) /* L205 */
+            RC(3, 6) /* L206 */
+            RC(4, 0) /* L300 */
+            RC(4, 1) /* L301 */
+            RC(4, 2) /* L302 */
+            RC(4, 3) /* L303 */
+            RC(4, 5) /* L304 */
+            RC(4, 6) /* L400 */
+            RC(5, 3) /* R00 */
+            RC(5, 4) /* R01 */
+            RC(5, 5) /* R02 */
+            RC(5, 6) /* R03 */
+            RC(5, 0) /* R04 */
+            RC(5, 1) /* R10 */
+            RC(5, 2) /* R11 */
+            RC(6, 3) /* R12 */
+            RC(6, 4) /* R13 */
+            RC(6, 5) /* R14 */
+            RC(6, 6) /* R15 */
+            RC(6, 0) /* R16 */
+            RC(6, 1) /* R20 */
+            RC(6, 2) /* R21 */
+            RC(7, 3) /* R22 */
+            RC(7, 4) /* R23 */
+            RC(7, 5) /* R24 */
+            RC(7, 6) /* R25 */
+            RC(7, 0) /* R30 */
+            RC(7, 1) /* R31 */
+            RC(7, 2) /* R32 */
+            RC(8, 3) /* R33 */
+            RC(8, 4) /* R34 */
+            RC(8, 5) /* R35 */
+            RC(8, 6) /* R36 */
+            RC(8, 0) /* R40 */
+            RC(9, 0) /* R41 */
+            RC(8, 1) /* R42 */
+            RC(9, 1) /* R43 */
+            RC(8, 2) /* R44 */
+            RC(9, 2) /* R45 */
+            RC(9, 3) /* R46 */
+            RC(9, 5) /* R47 */
+            RC(9, 6) /* R48 */
+        >;
+    };
+
+    layout_finder_physical_layout: layout_finder_physical_layout {
+        compatible = "zmk,physical-layout";
+        display-name = "Strada rev1";
+        transform = <&layout_finder_transform>;
+        kscan = <&layout_finder_kscan>;
+        keys
+            = <&key_physical_attrs 100 100 105 44 (-47) 155 94> /* L000 */
+            , <&key_physical_attrs 100 100 213 43 (-47) 263 93> /* L001 */
+            , <&key_physical_attrs 100 100 320 7 (-47) 370 57> /* L002 */
+            , <&key_physical_attrs 100 100 428 10 417 478 60> /* L003 */
+            , <&key_physical_attrs 100 100 536 23 882 586 73> /* L004 */
+            , <&key_physical_attrs 100 100 642 44 1346 692 94> /* L005 */
+            , <&key_physical_attrs 100 100 746 73 1810 796 123> /* L006 */
+            , <&key_physical_attrs 100 100 0 256 (-47) 50 306> /* L100 */
+            , <&key_physical_attrs 150 100 80 150 (-47) 155 200> /* L101 */
+            , <&key_physical_attrs 125 100 107 256 (-47) 169 306> /* L102 */
+            , <&key_physical_attrs 100 100 239 149 (-47) 289 199> /* L103 */
+            , <&key_physical_attrs 100 100 241 255 (-47) 291 305> /* L104 */
+            , <&key_physical_attrs 100 100 347 113 71 397 163> /* L105 */
+            , <&key_physical_attrs 100 100 350 219 94 400 269> /* L106 */
+            , <&key_physical_attrs 100 100 454 119 573 504 169> /* L107 */
+            , <&key_physical_attrs 100 100 458 226 649 508 276> /* L108 */
+            , <&key_physical_attrs 100 100 560 134 1075 610 184> /* L109 */
+            , <&key_physical_attrs 100 100 565 243 1204 615 293> /* L110 */
+            , <&key_physical_attrs 100 100 665 159 1577 715 209> /* L111 */
+            , <&key_physical_attrs 100 100 670 271 1758 720 321> /* L112 */
+            , <&key_physical_attrs 100 100 767 192 1953 817 242> /* L113 */
+            , <&key_physical_attrs 100 100 1 362 (-47) 51 412> /* L200 */
+            , <&key_physical_attrs 125 100 108 361 (-47) 170 411> /* L201 */
+            , <&key_physical_attrs 100 100 241 360 (-47) 291 410> /* L202 */
+            , <&key_physical_attrs 100 100 348 325 96 398 375> /* L203 */
+            , <&key_physical_attrs 100 100 455 332 702 505 382> /* L204 */
+            , <&key_physical_attrs 100 100 561 351 1309 611 401> /* L205 */
+            , <&key_physical_attrs 100 100 664 381 1915 714 431> /* L206 */
+            , <&key_physical_attrs 100 100 2 468 (-47) 52 518> /* L300 */
+            , <&key_physical_attrs 100 100 108 467 (-47) 158 517> /* L301 */
+            , <&key_physical_attrs 125 100 217 466 (-47) 280 516> /* L302 */
+            , <&key_physical_attrs 100 100 349 465 (-47) 399 515> /* L303 */
+            , <&key_physical_attrs 100 100 521 472 1953 571 522> /* L304 */
+            , <&key_physical_attrs 125 100 627 537 3791 690 587> /* L400 */
+            , <&key_physical_attrs 100 100 1513 1 143 1563 51> /* R00 */
+            , <&key_physical_attrs 100 100 1405 3 (-322) 1455 53> /* R01 */
+            , <&key_physical_attrs 100 100 1298 13 (-786) 1348 63> /* R02 */
+            , <&key_physical_attrs 100 100 1191 32 (-1250) 1241 82> /* R03 */
+            , <&key_physical_attrs 100 100 1087 60 (-1715) 1137 110> /* R04 */
+            , <&key_physical_attrs 100 100 1728 42 143 1778 92> /* R10 */
+            , <&key_physical_attrs 100 100 1620 39 143 1670 89> /* R11 */
+            , <&key_physical_attrs 100 100 1485 107 24 1535 157> /* R12 */
+            , <&key_physical_attrs 100 100 1378 111 (-477) 1428 161> /* R13 */
+            , <&key_physical_attrs 100 100 1271 125 (-979) 1321 175> /* R14 */
+            , <&key_physical_attrs 100 100 1166 147 (-1481) 1216 197> /* R15 */
+            , <&key_physical_attrs 100 100 1064 179 (-1857) 1114 229> /* R16 */
+            , <&key_physical_attrs 150 100 1701 148 143 1776 198> /* R20 */
+            , <&key_physical_attrs 100 100 1592 144 143 1642 194> /* R21 */
+            , <&key_physical_attrs 100 100 1480 212 2 1530 262> /* R22 */
+            , <&key_physical_attrs 100 100 1372 218 (-553) 1422 268> /* R23 */
+            , <&key_physical_attrs 100 100 1265 233 (-1108) 1315 283> /* R24 */
+            , <&key_physical_attrs 100 100 1159 259 (-1662) 1209 309> /* R25 */
+            , <&key_physical_attrs 100 100 1829 256 143 1879 306> /* R30 */
+            , <&key_physical_attrs 125 100 1697 253 143 1760 303> /* R31 */
+            , <&key_physical_attrs 100 100 1588 250 143 1638 300> /* R32 */
+            , <&key_physical_attrs 100 100 1480 318 0 1530 368> /* R33 */
+            , <&key_physical_attrs 100 100 1373 324 (-607) 1423 374> /* R34 */
+            , <&key_physical_attrs 100 100 1267 341 (-1213) 1317 391> /* R35 */
+            , <&key_physical_attrs 100 100 1163 369 (-1819) 1213 419> /* R36 */
+            , <&key_physical_attrs 100 100 1826 362 143 1876 412> /* R40 */
+            , <&key_physical_attrs 100 100 1824 468 143 1874 518> /* R41 */
+            , <&key_physical_attrs 125 100 1695 359 143 1757 409> /* R42 */
+            , <&key_physical_attrs 100 100 1718 465 143 1768 515> /* R43 */
+            , <&key_physical_attrs 100 100 1587 356 143 1637 406> /* R44 */
+            , <&key_physical_attrs 125 100 1584 462 143 1646 512> /* R45 */
+            , <&key_physical_attrs 100 100 1477 459 143 1527 509> /* R46 */
+            , <&key_physical_attrs 100 100 1305 462 (-1857) 1355 512> /* R47 */
+            , <&key_physical_attrs 125 100 1172 525 (-3695) 1235 575> /* R48 */
+            ;
+    };
+};

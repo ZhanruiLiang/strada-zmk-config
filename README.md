@@ -1,0 +1,66 @@
+# Strada rev1 ZMK configuration
+
+Custom BLE split shield for a SuperMini nRF52840 (nice!nano v2-compatible), left central and right peripheral. The two halves are assumed to use the same reversible PCB wiring.
+
+The two exported files describe 68 switches (34 per half), two layers, and the original physical coordinates. Their matrix uses five rows and seven columns per half. The combined transform is 10 rows by 7 columns; the right overlay adds five rows. Physical geometry and base-layer key assignments are preserved.
+
+## GPIO assignments
+
+The reversible PCB uses the same five row and seven column connections on each half. The table below shows the **effective ZMK scan indices**, after applying the half-specific overlays. GPIO names refer to the nRF52840 ports, not Pro Micro header pin numbers.
+
+| ZMK scan index | Left (central) | Right (peripheral) |
+| --- | --- | --- |
+| ROW0 | P0.02 | P0.02 |
+| ROW1 | P1.15 | P1.15 |
+| ROW2 | P1.13 | P1.13 |
+| ROW3 | P1.11 | P1.11 |
+| ROW4 | P0.10 | P0.10 |
+| COL0 | P1.04 | P0.17 |
+| COL1 | P0.11 | P0.20 |
+| COL2 | P1.00 | P0.22 |
+| COL3 | P0.24 | P0.24 |
+| COL4 | P0.22 | P1.00 |
+| COL5 | P0.20 | P0.11 |
+| COL6 | P0.17 | P1.04 |
+
+- Rows: active high with internal pull-downs on both halves.
+- Columns: active high; the left overlay reverses the seven column GPIOs relative to the shared right-hand order. This changes the firmware scan indices, not the physical wiring.
+- Diode direction: `col2row` (cathodes toward rows).
+- The right matrix transform adds a row offset of 5, so its local rows 0–4 become combined rows 5–9.
+
+GPIO configuration files:
+
+- [`strada_rev1.dtsi`](boards/shields/strada_rev1/strada_rev1.dtsi): shared row and right-side column GPIOs.
+- [`strada_rev1_left.overlay`](boards/shields/strada_rev1/strada_rev1_left.overlay): reversed left-side columns.
+- [`strada_rev1_right.overlay`](boards/shields/strada_rev1/strada_rev1_right.overlay): right-side row offset.
+
+The shared pin assignments were derived from the Strada62 KiCad schematic (SuperMini U2). Verify the PCB wiring against the schematic before flashing.
+
+## Build locally
+
+Use a current ZMK west workspace with Zephyr dependencies and SDK installed. If you already ran `west update` successfully, reuse that workspace. From its root, run in Bash (e.g. dev container):
+
+```sh
+CONFIG=/absolute/path/to/Strada62/firmware/zmk
+west build -p always -s zmk/app -d build/strada-left -b nice_nano//zmk -S studio-rpc-usb-uart -- -DSHIELD=strada_rev1_left -DCONFIG_ZMK_STUDIO=y -DZMK_CONFIG="$CONFIG/config" -DZMK_EXTRA_MODULES="$CONFIG"
+west build -p always -s zmk/app -d build/strada-right -b nice_nano//zmk -- -DSHIELD=strada_rev1_right -DZMK_CONFIG="$CONFIG/config" -DZMK_EXTRA_MODULES="$CONFIG"
+```
+
+If starting fresh, make a separate empty west workspace and copy only this project's `config` directory into it. Run `west init -l config`, `west update`, and `west zephyr-export` from there, then execute the build commands above with `CONFIG` pointing to this module's actual location. Do not initialize west in the shield module itself: its `zephyr/module.yml` directory would collide with the Zephyr checkout.
+
+The UF2 outputs are `build/strada-left/zephyr/zmk.uf2` and `build/strada-right/zephyr/zmk.uf2`. Flash each half with its respective UF2. Only the central advertises to the host. This uses ZMK main (Zephyr 4.1-style board name); pin a known-good revision after a successful build for reproducibility.
+
+Edit `boards/shields/strada_rev1/strada_rev1.keymap` to change bindings. Tap Esc to send Escape, or hold it to activate the Fn layer. The right thumb Fn key also activates this layer. Fn + Q/W/E/R select Bluetooth profiles 0/1/2/3 respectively. Fn + Grave enters the left bootloader; Fn + Right Bracket enters the right bootloader. Fn + Ins sends Print Screen. No pairing-clear binding is assigned. The original layout coordinates are used by ZMK Studio.
+
+## ZMK Studio
+
+Studio is enabled on the left (central) side only. Use the left build command above, including the USB RPC snippet. The right build is unchanged.
+
+1. Flash the left UF2 (and the right UF2 if not already running the matching split firmware).
+2. Connect the left half by USB and open https://zmk.studio/ in Chrome or Edge, or use the native app for USB/Bluetooth.
+3. Hold the right thumb Fn key (R45) and press Esc (L304) to unlock Studio.
+4. Edit and save the keymap. The Base and Fn layers are named, and two reserved layers are available for additional mappings.
+
+Studio-saved mappings override the compiled defaults. To apply later edits to the source keymap, rebuild and flash, then choose Restore Stock Settings in Studio. This discards your Studio-saved keymap edits.
+
+No firmware compilation or physical keyboard testing has been performed yet.

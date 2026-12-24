@@ -1,0 +1,10 @@
+file_format: "1"
+id: strada_rev1
+name: Strada rev1
+type: shield
+requires: [pro_micro]
+features:
+  - keys
+siblings:
+  - strada_rev1_left
+  - strada_rev1_right

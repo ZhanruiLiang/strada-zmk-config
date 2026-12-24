@@ -1,0 +1,6 @@
+#include "strada_rev1.dtsi"
+
+// Layout Finder maps the right half to combined rows 5-9.
+&layout_finder_transform {
+    row-offset = <5>;
+};

@@ -1,0 +1,166 @@
+#include <behaviors.dtsi>
+#include <dt-bindings/zmk/keys.h>
+#include <dt-bindings/zmk/bt.h>
+
+/ {
+    keymap {
+        compatible = "zmk,keymap";
+
+        layer_0 {
+            display-name = "Base";
+            bindings = <
+            &kp GRAVE /* L000 */
+            &kp N1 /* L001 */
+            &kp N2 /* L002 */
+            &kp N3 /* L003 */
+            &kp N4 /* L004 */
+            &kp N5 /* L005 */
+            &kp N6 /* L006 */
+            &kp UP /* L100 */
+            &kp TAB /* L101 */
+            &kp LCTRL /* L102 */
+            &kp Q /* L103 */
+            &kp A /* L104 */
+            &kp W /* L105 */
+            &kp S /* L106 */
+            &kp E /* L107 */
+            &kp D /* L108 */
+            &kp R /* L109 */
+            &kp F /* L110 */
+            &kp T /* L111 */
+            &kp G /* L112 */
+            &kp INS /* L113 */
+            &kp DOWN /* L200 */
+            &kp LSHIFT /* L201 */
+            &kp Z /* L202 */
+            &kp X /* L203 */
+            &kp C /* L204 */
+            &kp V /* L205 */
+            &kp B /* L206 */
+            &kp LEFT /* L300 */
+            &kp RIGHT /* L301 */
+            &kp LGUI /* L302 */
+            &kp LALT /* L303 */
+            &lt 1 ESC /* L304: tap Esc, hold Fn */
+            &kp SPACE /* L400 */
+            &kp MINUS /* R00 */
+            &kp N0 /* R01 */
+            &kp N9 /* R02 */
+            &kp N8 /* R03 */
+            &kp N7 /* R04 */
+            &kp RBKT /* R10 */
+            &kp EQUAL /* R11 */
+            &kp P /* R12 */
+            &kp O /* R13 */
+            &kp I /* R14 */
+            &kp U /* R15 */
+            &kp Y /* R16 */
+            &kp BSLH /* R20 */
+            &kp LBKT /* R21 */
+            &kp L /* R22 */
+            &kp K /* R23 */
+            &kp J /* R24 */
+            &kp H /* R25 */
+            &kp PG_UP /* R30 */
+            &kp SQT /* R31 */
+            &kp SEMI /* R32 */
+            &kp DOT /* R33 */
+            &kp COMMA /* R34 */
+            &kp M /* R35 */
+            &kp N /* R36 */
+            &kp PG_DN /* R40 */
+            &kp END /* R41 */
+            &kp RSHIFT /* R42 */
+            &kp HOME /* R43 */
+            &kp FSLH /* R44 */
+            &mo 1 /* R45 */
+            &kp DEL /* R46 */
+            &kp BSPC /* R47 */
+            &kp ENTER /* R48 */
+            >;
+        };
+
+        layer_1 {
+            display-name = "Fn";
+            bindings = <
+            &bootloader /* L000: Fn + Grave */
+            &kp F1 /* L001 */
+            &kp F2 /* L002 */
+            &kp F3 /* L003 */
+            &kp F4 /* L004 */
+            &kp F5 /* L005 */
+            &kp F6 /* L006 */
+            &trans /* L100 */
+            &trans /* L101 */
+            &trans /* L102 */
+            &bt BT_SEL 0 /* L103: Fn + Q */
+            &trans /* L104 */
+            &bt BT_SEL 1 /* L105: Fn + W */
+            &trans /* L106 */
+            &bt BT_SEL 2 /* L107: Fn + E */
+            &trans /* L108 */
+            &bt BT_SEL 3 /* L109: Fn + R */
+            &trans /* L110 */
+            &trans /* L111 */
+            &trans /* L112 */
+            &kp PRINTSCREEN /* L113: Fn + Ins */
+            &trans /* L200 */
+            &trans /* L201 */
+            &trans /* L202 */
+            &trans /* L203 */
+            &trans /* L204 */
+            &trans /* L205 */
+            &trans /* L206 */
+            &trans /* L300 */
+            &trans /* L301 */
+            &trans /* L302 */
+            &trans /* L303 */
+            &studio_unlock /* L304: Fn + Esc */
+            &trans /* L400 */
+            &kp F11 /* R00 */
+            &kp F10 /* R01 */
+            &kp F9 /* R02 */
+            &kp F8 /* R03 */
+            &kp F7 /* R04 */
+            &bootloader /* R10: Fn + Right Bracket */
+            &kp F12 /* R11 */
+            &kp KP_N9 /* R12 */
+            &kp KP_N8 /* R13 */
+            &kp KP_N7 /* R14 */
+            &trans /* R15 */
+            &trans /* R16 */
+            &trans /* R20 */
+            &trans /* R21 */
+            &kp KP_N6 /* R22 */
+            &kp KP_N5 /* R23 */
+            &kp KP_N4 /* R24 */
+            &trans /* R25 */
+            &trans /* R30 */
+            &trans /* R31 */
+            &trans /* R32 */
+            &kp KP_N3 /* R33 */
+            &kp KP_N2 /* R34 */
+            &kp KP_N1 /* R35 */
+            &trans /* R36 */
+            &trans /* R40 */
+            &trans /* R41 */
+            &trans /* R42 */
+            &trans /* R43 */
+            &trans /* R44 */
+            &trans /* R45 */
+            &trans /* R46 */
+            &trans /* R47 */
+            &trans /* R48 */
+            >;
+        };
+
+        // Available for customization in Studio without rebuilding.
+        extra_layer_2 {
+            status = "reserved";
+        };
+
+        extra_layer_3 {
+            status = "reserved";
+        };
+    };
+};

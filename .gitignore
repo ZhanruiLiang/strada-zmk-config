@@ -1,0 +1,13 @@
+# Local firmware builds and generated artifacts
+/build/
+/build-*/
+*.uf2
+*.hex
+
+# Local editor files
+/.vscode/
+/.idea/
+
+# Python tooling
+__pycache__/
+*.pyc

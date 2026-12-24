@@ -1,0 +1,16 @@
+if SHIELD_STRADA_REV1_LEFT
+
+config ZMK_KEYBOARD_NAME
+    default "Strada rev1"
+
+config ZMK_SPLIT_ROLE_CENTRAL
+    default y
+
+endif
+
+if SHIELD_STRADA_REV1_LEFT || SHIELD_STRADA_REV1_RIGHT
+
+config ZMK_SPLIT
+    default y
+
+endif
