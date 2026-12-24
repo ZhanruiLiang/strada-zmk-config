@@ -36,6 +36,16 @@ GPIO configuration files:
 
 The shared pin assignments were derived from the Strada62 KiCad schematic (SuperMini U2). Verify the PCB wiring against the schematic before flashing.
 
+## Build with GitHub Actions
+
+Push this repository to GitHub with Actions enabled. The workflow in [`.github/workflows/build.yml`](.github/workflows/build.yml) calls ZMK's reusable build workflow on push, pull request, or manual dispatch. The root [`build.yaml`](build.yaml) builds both Strada rev1 halves for `nice_nano//zmk`, with ZMK Studio and its USB RPC snippet enabled only on the left central half.
+
+1. Open the repository's Actions tab and select **Build ZMK firmware**.
+2. Select a completed run and download the `firmware` artifact.
+3. Extract `strada_rev1_left.uf2` and `strada_rev1_right.uf2` and flash the corresponding halves.
+
+The reusable workflow recognizes `zephyr/module.yml` and automatically supplies this repository as an extra ZMK module, so the custom shields under `boards/shields/` do not need to be copied into the ZMK source tree. The workflow and `config/west.yml` currently track ZMK `main`; pin both to a tested revision if reproducible builds are needed.
+
 ## Build locally
 
 Use a current ZMK west workspace with Zephyr dependencies and SDK installed. If you already ran `west update` successfully, reuse that workspace. From its root, run in Bash (e.g. dev container):
