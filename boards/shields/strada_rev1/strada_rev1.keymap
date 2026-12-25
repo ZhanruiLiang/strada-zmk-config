@@ -29,9 +29,9 @@
             &kp F /* L110 */
             &kp T /* L111 */
             &kp G /* L112 */
-            &kp INS /* L113 */
+            &kp LBKT /* L113 */
             &kp DOWN /* L200 */
-            &kp LSHIFT /* L201 */
+            &mt LSHIFT LPAR /* L201: tap (, hold Left Shift */
             &kp Z /* L202 */
             &kp X /* L203 */
             &kp C /* L204 */
@@ -48,15 +48,15 @@
             &kp N9 /* R02 */
             &kp N8 /* R03 */
             &kp N7 /* R04 */
-            &kp RBKT /* R10 */
+            &kp INS /* R10 */
             &kp EQUAL /* R11 */
-            &kp P /* R12 */
-            &kp O /* R13 */
-            &kp I /* R14 */
-            &kp U /* R15 */
-            &kp Y /* R16 */
+            &kp O /* R12 */
+            &kp I /* R13 */
+            &kp U /* R14 */
+            &kp Y /* R15 */
+            &kp RBKT /* R16 */
             &kp BSLH /* R20 */
-            &kp LBKT /* R21 */
+            &kp P /* R21 */
             &kp L /* R22 */
             &kp K /* R23 */
             &kp J /* R24 */
@@ -70,7 +70,7 @@
             &kp N /* R36 */
             &kp PG_DN /* R40 */
             &kp END /* R41 */
-            &kp RSHIFT /* R42 */
+            &mt RSHIFT RPAR /* R42: tap ), hold Right Shift */
             &kp HOME /* R43 */
             &kp FSLH /* R44 */
             &mo 1 /* R45 */
@@ -101,9 +101,9 @@
             &trans /* L108 */
             &bt BT_SEL 3 /* L109: Fn + R */
             &trans /* L110 */
-            &trans /* L111 */
+            &bt BT_SEL 4 /* L111: Fn + T */
             &trans /* L112 */
-            &kp PRINTSCREEN /* L113: Fn + Ins */
+            &bt BT_CLR /* L113: Fn + Left Bracket */
             &trans /* L200 */
             &trans /* L201 */
             &trans /* L202 */
@@ -122,7 +122,7 @@
             &kp F9 /* R02 */
             &kp F8 /* R03 */
             &kp F7 /* R04 */
-            &bootloader /* R10: Fn + Right Bracket */
+            &bootloader /* R10: Fn + Ins (right corner) */
             &kp F12 /* R11 */
             &kp KP_N9 /* R12 */
             &kp KP_N8 /* R13 */
@@ -130,7 +130,7 @@
             &trans /* R15 */
             &trans /* R16 */
             &trans /* R20 */
-            &trans /* R21 */
+            &kp PRINTSCREEN /* R21: Fn + P */
             &kp KP_N6 /* R22 */
             &kp KP_N5 /* R23 */
             &kp KP_N4 /* R24 */

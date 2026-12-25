@@ -15,23 +15,23 @@ The reversible PCB uses the same five row and seven column connections on each h
 | ROW2 | P1.13 | P1.13 |
 | ROW3 | P1.11 | P1.11 |
 | ROW4 | P0.10 | P0.10 |
-| COL0 | P1.04 | P0.17 |
-| COL1 | P0.11 | P0.20 |
-| COL2 | P1.00 | P0.22 |
+| COL0 | P1.04 | P1.04 |
+| COL1 | P0.11 | P0.11 |
+| COL2 | P1.00 | P1.00 |
 | COL3 | P0.24 | P0.24 |
-| COL4 | P0.22 | P1.00 |
-| COL5 | P0.20 | P0.11 |
-| COL6 | P0.17 | P1.04 |
+| COL4 | P0.22 | P0.22 |
+| COL5 | P0.20 | P0.20 |
+| COL6 | P0.17 | P0.17 |
 
 - Rows: active high with internal pull-downs on both halves.
-- Columns: active high; the left overlay reverses the seven column GPIOs relative to the shared right-hand order. This changes the firmware scan indices, not the physical wiring.
+- Columns: active high; both halves use the same reversed order of the seven column GPIOs relative to the exported matrix. This changes the firmware scan indices, not the physical wiring.
 - Diode direction: `col2row` (cathodes toward rows).
 - The right matrix transform adds a row offset of 5, so its local rows 0–4 become combined rows 5–9.
 
 GPIO configuration files:
 
-- [`strada_rev1.dtsi`](boards/shields/strada_rev1/strada_rev1.dtsi): shared row and right-side column GPIOs.
-- [`strada_rev1_left.overlay`](boards/shields/strada_rev1/strada_rev1_left.overlay): reversed left-side columns.
+- [`strada_rev1.dtsi`](boards/shields/strada_rev1/strada_rev1.dtsi): shared row and corrected column GPIOs for both halves.
+- [`strada_rev1_left.overlay`](boards/shields/strada_rev1/strada_rev1_left.overlay): includes the shared matrix configuration.
 - [`strada_rev1_right.overlay`](boards/shields/strada_rev1/strada_rev1_right.overlay): right-side row offset.
 
 The shared pin assignments were derived from the Strada62 KiCad schematic (SuperMini U2). Verify the PCB wiring against the schematic before flashing.
@@ -60,7 +60,7 @@ If starting fresh, make a separate empty west workspace and copy only this proje
 
 The UF2 outputs are `build/strada-left/zephyr/zmk.uf2` and `build/strada-right/zephyr/zmk.uf2`. Flash each half with its respective UF2. Only the central advertises to the host. This uses ZMK main (Zephyr 4.1-style board name); pin a known-good revision after a successful build for reproducibility.
 
-Edit `boards/shields/strada_rev1/strada_rev1.keymap` to change bindings. Tap Esc to send Escape, or hold it to activate the Fn layer. The right thumb Fn key also activates this layer. Fn + Q/W/E/R select Bluetooth profiles 0/1/2/3 respectively. Fn + Grave enters the left bootloader; Fn + Right Bracket enters the right bootloader. Fn + Ins sends Print Screen. No pairing-clear binding is assigned. The original layout coordinates are used by ZMK Studio.
+Edit `boards/shields/strada_rev1/strada_rev1.keymap` to change bindings. Tap Esc to send Escape, or hold it to activate the Fn layer. Tap Left Shift for `(` or Right Shift for `)`; hold either for its normal Shift modifier. The right thumb Fn key also activates this layer. Fn + Q/W/E/R/T select Bluetooth profiles 0/1/2/3/4 respectively. Fn + Grave enters the left bootloader; Fn + Ins (right corner) enters the right bootloader. Fn + P sends Print Screen. Fn + Left Bracket clears the active Bluetooth profile pairing. The original layout coordinates are used by ZMK Studio.
 
 ## ZMK Studio
 
