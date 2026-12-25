@@ -34,7 +34,7 @@ GPIO configuration files:
 - [`strada_rev1_left.overlay`](boards/shields/strada_rev1/strada_rev1_left.overlay): includes the shared matrix configuration.
 - [`strada_rev1_right.overlay`](boards/shields/strada_rev1/strada_rev1_right.overlay): right-side row offset.
 
-The shared pin assignments were derived from the Strada62 KiCad schematic (SuperMini U2). Verify the PCB wiring against the schematic before flashing.
+The shared pin assignments were derived from the Strada KiCad schematic (SuperMini U2). Verify the PCB wiring against the schematic before flashing.
 
 ## Build with GitHub Actions
 
@@ -51,7 +51,7 @@ The reusable workflow recognizes `zephyr/module.yml` and automatically supplies 
 Use a current ZMK west workspace with Zephyr dependencies and SDK installed. If you already ran `west update` successfully, reuse that workspace. From its root, run in Bash (e.g. dev container):
 
 ```sh
-CONFIG=/absolute/path/to/Strada62/firmware/zmk
+CONFIG=/absolute/path/to/strada-zmk-config
 west build -p always -s zmk/app -d build/strada-left -b nice_nano//zmk -S studio-rpc-usb-uart -- -DSHIELD=strada_rev1_left -DCONFIG_ZMK_STUDIO=y -DZMK_CONFIG="$CONFIG/config" -DZMK_EXTRA_MODULES="$CONFIG"
 west build -p always -s zmk/app -d build/strada-right -b nice_nano//zmk -- -DSHIELD=strada_rev1_right -DZMK_CONFIG="$CONFIG/config" -DZMK_EXTRA_MODULES="$CONFIG"
 ```
