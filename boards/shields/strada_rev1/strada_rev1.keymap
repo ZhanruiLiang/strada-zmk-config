@@ -43,13 +43,13 @@
             &kp LALT /* L303 */
             &lt 1 ESC /* L304: tap Esc, hold Fn */
             &kp SPACE /* L400 */
-            &kp MINUS /* R00 */
-            &kp N0 /* R01 */
-            &kp N9 /* R02 */
-            &kp N8 /* R03 */
-            &kp N7 /* R04 */
-            &kp INS /* R10 */
-            &kp EQUAL /* R11 */
+            &kp N0 /* R00 */
+            &kp N9 /* R01 */
+            &kp N8 /* R02 */
+            &kp N7 /* R03 */
+            &kp INS /* R04 */
+            &kp EQUAL /* R10 */
+            &kp MINUS /* R11 */
             &kp O /* R12 */
             &kp I /* R13 */
             &kp U /* R14 */
@@ -111,19 +111,19 @@
             &trans /* L204 */
             &trans /* L205 */
             &trans /* L206 */
-            &trans /* L300 */
+            &bootloader /* L300: Fn + Left Arrow (bottom-left corner) */
             &trans /* L301 */
             &trans /* L302 */
             &trans /* L303 */
             &studio_unlock /* L304: Fn + Esc */
             &trans /* L400 */
-            &kp F11 /* R00 */
-            &kp F10 /* R01 */
-            &kp F9 /* R02 */
-            &kp F8 /* R03 */
-            &kp F7 /* R04 */
-            &bootloader /* R10: Fn + Ins (right corner) */
-            &kp F12 /* R11 */
+            &kp F10 /* R00 */
+            &kp F9 /* R01 */
+            &kp F8 /* R02 */
+            &kp F7 /* R03 */
+            &trans /* R04 */
+            &kp F12 /* R10 */
+            &kp F11 /* R11 */
             &kp KP_N9 /* R12 */
             &kp KP_N8 /* R13 */
             &kp KP_N7 /* R14 */
@@ -141,9 +141,9 @@
             &kp KP_N3 /* R33 */
             &kp KP_N2 /* R34 */
             &kp KP_N1 /* R35 */
-            &trans /* R36 */
+            &kp KP_N0 /* R36: Fn + N */
             &trans /* R40 */
-            &trans /* R41 */
+            &bootloader /* R41: Fn + End (bottom-right corner) */
             &trans /* R42 */
             &trans /* R43 */
             &trans /* R44 */

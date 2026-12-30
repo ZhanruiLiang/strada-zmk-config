@@ -4,6 +4,22 @@ Custom BLE split shield for a SuperMini nRF52840 (nice!nano v2-compatible), left
 
 The two exported files describe 68 switches (34 per half), two layers, and the original physical coordinates. Their matrix uses five rows and seven columns per half. The combined transform is 10 rows by 7 columns; the right overlay adds five rows. Physical geometry and base-layer key assignments are preserved.
 
+## Key layout
+
+### Base layer
+
+![Strada base layer with physical key positions](docs/keymap-base.svg)
+
+Blue keys have tap/hold or layer-switch behavior. Tap either Shift for a parenthesis, or hold it for Shift. Hold Esc or the right Fn key to access the Fn layer.
+
+### Fn layer
+
+![Strada Fn layer with function keys, Bluetooth profiles and bootloader shortcuts](docs/keymap-fn.svg)
+
+Gray keys inherit their Base layer binding. Blue keys select or clear Bluetooth profiles, orange keys enter the bootloader, and purple unlocks ZMK Studio. BT 1–5 correspond to ZMK profiles 0–4.
+
+Regenerate these diagrams after editing the keymap or physical layout using `python scripts/render_keymap.py`.
+
 ## GPIO assignments
 
 The reversible PCB uses the same five row and seven column connections on each half. The table below shows the **effective ZMK scan indices**, after applying the half-specific overlays. GPIO names refer to the nRF52840 ports, not Pro Micro header pin numbers.
@@ -60,7 +76,7 @@ If starting fresh, make a separate empty west workspace and copy only this proje
 
 The UF2 outputs are `build/strada-left/zephyr/zmk.uf2` and `build/strada-right/zephyr/zmk.uf2`. Flash each half with its respective UF2. Only the central advertises to the host. This uses ZMK main (Zephyr 4.1-style board name); pin a known-good revision after a successful build for reproducibility.
 
-Edit `boards/shields/strada_rev1/strada_rev1.keymap` to change bindings. Tap Esc to send Escape, or hold it to activate the Fn layer. Tap Left Shift for `(` or Right Shift for `)`; hold either for its normal Shift modifier. The right thumb Fn key also activates this layer. Fn + Q/W/E/R/T select Bluetooth profiles 0/1/2/3/4 respectively. Fn + Grave enters the left bootloader; Fn + Ins (right corner) enters the right bootloader. Fn + P sends Print Screen. Fn + Left Bracket clears the active Bluetooth profile pairing. The original layout coordinates are used by ZMK Studio.
+Edit `boards/shields/strada_rev1/strada_rev1.keymap` to change bindings. Tap Esc to send Escape, or hold it to activate the Fn layer. Tap Left Shift for `(` or Right Shift for `)`; hold either for its normal Shift modifier. The right thumb Fn key also activates this layer. Fn + Q/W/E/R/T select Bluetooth profiles 0/1/2/3/4 respectively. Fn + Grave or Fn + Left Arrow (bottom-left corner) enters the left bootloader; Fn + End (bottom-right corner) enters the right bootloader. Fn + 7/8/9/0/Minus/Equal send F7/F8/F9/F10/F11/F12 respectively. Fn + P sends Print Screen. Fn + N sends keypad 0. Fn + Left Bracket clears the active Bluetooth profile pairing. The original layout coordinates are used by ZMK Studio.
 
 ## ZMK Studio
 
