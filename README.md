@@ -4,6 +4,12 @@ Custom BLE split shield for a SuperMini nRF52840 (nice!nano v2-compatible), left
 
 The two exported files describe 68 switches (34 per half), two layers, and the original physical coordinates. Their matrix uses five rows and seven columns per half. The combined transform is 10 rows by 7 columns; the right overlay adds five rows. Physical geometry and base-layer key assignments are preserved.
 
+## Quick start
+
+[Quick-start manual (PDF)](docs/Strada-Quick-Start.pdf) - Bluetooth pairing, shortcuts, and both key layouts in a one-page US Letter, black-and-white printable guide.
+
+Regenerate the PDF after keymap changes with `python scripts/render_manual.py` (requires ReportLab).
+
 ## Key layout
 
 ### Base layer
